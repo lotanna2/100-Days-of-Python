@@ -30,8 +30,11 @@ card_background = canvas.create_image( # displays the image on the canvas
 )
 
 # Load the data from the CSV file into a pandas DataFrame in the application window
-
-data = pd.read_csv("data/french_words.csv")
+try: 
+    data = pd.read_csv("data/french_words_to_learn.csv")
+except (FileNotFoundError, pd.errors.EmptyDataError):
+    data = pd.read_csv("data/french_words.csv")
+    
 dic_to_learn = data.to_dict(orient="records") # orient="records" converts the DataFrame to a list of dictionaries, each representing a row in the CSV file
 
 
@@ -42,6 +45,11 @@ def next_card():
 
     if flip_timer: # If a flip timer is already set, cancel it to prevent multiple flips
         window.after_cancel(flip_timer)
+
+    if len(dic_to_learn) == 0: # this function tells python if there are no words left, and displays a message accordingly and stops the function so it doesnt try to select a random word
+        canvas.itemconfig(card_title, text="Finished", font=("Arial", 40, "bold"))
+        canvas.itemconfig(card_word, text="You've learned all the words!", font=("Arial", 25, "bold"))
+        return
 
     current_card = random.choice(dic_to_learn) # Select a random flashcard from the list of dictionaries
 
