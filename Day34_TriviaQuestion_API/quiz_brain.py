@@ -1,6 +1,6 @@
 import html # used to convert HTML entities to their corresponding characters
 
-class QuizBrain:
+class QuizBrain: # this class is responsible for managing the quiz logic, including keeping track of the current question, checking answers, and updating the score
 
     def __init__(self, q_list): # takes in a list of questions
         self.question_number = 0
@@ -15,8 +15,8 @@ class QuizBrain:
         self.current_question = self.question_list[self.question_number] # 
         self.question_number += 1
         q_text = html.unescape(self.current_question.text) # html.unescape() is used to convert HTML entities to their corresponding characters, so that the question text is displayed correctly.
-        return f"Q.{self.question_number}: {q_text}"
-        user_answer = input(f"Q.{self.question_number}: {q_text} (True/False): ")
+        return f"Q.{self.question_number}: {q_text}" # outputs the question number and the question text for the UI
+        #user_answer = input(f"Q.{self.question_number}: {q_text} (True/False): ")
         #self.check_answer(user_answer)
 
     def check_answer(self, user_answer):

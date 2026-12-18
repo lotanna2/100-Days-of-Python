@@ -1,13 +1,14 @@
 from tkinter import *
+from quiz_brain import QuizBrain # QuizBrain is the class imported from quiz_brain.py so that the UI can access the quiz data and functionality
 
 
 THEME_COLOR = "#375362"
 
 
-class QuizInterface:
+class QuizInterface: # this class is responsible for managing the user interface of the quiz application, including displaying questions, handling user input, and updating the score
 
-    def __init__(self, quiz_brain): # takes in an instance of the QuizBrain class as an argument
-        self.quiz = quiz_brain # assigns the instance of the QuizBrain class to the variable self.quiz
+    def __init__(self, quiz_brain: QuizBrain): # takes in an instance of the QuizBrain class as an argument
+        self.quiz = quiz_brain # assigns the instance of the QuizBrain class to the variable self.quiz so it can be used at the bottom of the class
 
         self.window = Tk() # this creates a new Tkinter window and assigns it to the variable self.window
         self.window.title("Quizzler") # this sets the title of the window to "Quizzler" 
@@ -32,6 +33,10 @@ class QuizInterface:
         self.false_button = Button(image=false_image, highlightthickness=0) # this creates
         self.false_button.grid(row=2, column=1) # this places the false button
 
+        self.get_next_question() # this calls the get_next_question() method to display the first question when the UI is initialized
+        
         self.window.mainloop() # this starts the Tkinter event loop, which keeps the window open and responsive to user interactions
 
     def get_next_question(self):
+        q_text = self.quiz.next_question() # this calls the next_question() method from the QuizBrain class and assigns the returned question text to the variable q_text
+        self.canvas.itemconfig(self.question_text, text=q_text)

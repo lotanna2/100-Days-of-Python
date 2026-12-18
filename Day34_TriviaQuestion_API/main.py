@@ -12,7 +12,7 @@ for question in question_data:
 
 
 quiz = QuizBrain(question_bank) # initializes the quiz with the list of questions
-quiz_ui = QuizInterface(quiz) # initializes the user interface for the quiz
+quiz_ui = QuizInterface(quiz) # creates an instance of the QuizInterface class and passes in the quiz instance to it, which allows the UI to access the quiz data and functionality
 
 
 #while quiz.still_has_questions(): # still_has_questions() is a method that checks if there are still questions left in the list and it comes from the QuizBrain class in quiz_brain.py
